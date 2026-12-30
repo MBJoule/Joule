@@ -1,0 +1,49 @@
+apiVersion: asset.sap/v1
+
+kind: Asset
+type: agent
+
+metadata:
+  name: procurement-agent
+  description: AI agent that helps buyers and requestors find the best purchasing contract for their material needs and create a purchase requisition referencing that contract — all from a plain-language description.
+  version: "1.0.0"
+
+provides:
+  apis:
+    - name: procurement-agent
+      kind: a2a
+      ordId: customer.build:apiResource:procurement-agent-5e19f.procurement-agent:v1
+
+container:
+  buildPath: .
+  port: 5000
+
+requires:
+  - name: sap-s4-purchasecontract-process-srv-0002-mcp-server
+    kind: mcp-server
+    ordId: customer.build:apiResource:procurement-agent-5e19f.sap-s4-purchasecontract-process-srv-0002-mcp-server:v1
+  - name: sap-s4-purchaserequisition-0001-mcp-server
+    kind: mcp-server
+    ordId: customer.build:apiResource:procurement-agent-5e19f.sap-s4-purchaserequisition-0001-mcp-server:v1
+  - name: sap-s4-inforecord-process-srv-mcp-server
+    kind: mcp-server
+    ordId: customer.build:apiResource:procurement-agent-5e19f.sap-s4-inforecord-process-srv-mcp-server:v1
+
+probes:
+  startup:
+    path: /.well-known/agent.json
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 18
+  liveness:
+    path: /.well-known/agent.json
+    initialDelaySeconds: 15
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
+  readiness:
+    path: /.well-known/agent.json
+    initialDelaySeconds: 5
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 3

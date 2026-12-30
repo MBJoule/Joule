@@ -1,0 +1,13 @@
+apiVersion: solution.sap/v1
+kind: Solution
+
+metadata:
+  name: procurement-agent-5e19f
+  version: "1.0.0"
+  description: AI agent enabling natural-language material requests against SAP S/4HANA purchasing contracts. Finds best matching contract and creates purchase requisitions automatically.
+
+assets:
+  - ref: ./assets/procurement-agent/asset.yaml
+  - ref: ./assets/sap-s4-purchasecontract-process-srv-0002-mcp-server/asset.yaml
+  - ref: ./assets/sap-s4-purchaserequisition-0001-mcp-server/asset.yaml
+  - ref: ./assets/sap-s4-inforecord-process-srv-mcp-server/asset.yaml

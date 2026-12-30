@@ -1,0 +1,598 @@
+{
+  "servers": {
+    "s4-purchase-contract": {
+      "mcp_server_name": "sap.mcp/api_purchasecontract_process_srv",
+      "description": "MCP server for SAP S/4HANA Purchase Contract read operations",
+      "tools": {
+        "get_metadata_api_purchasecontract_process_srv": {
+          "description": "Get metadata of the OData service. Returns the metadata in XML format used to discover available entities and their properties.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "entitySetName": {"type": "string", "description": "Filter metadata to a specific entity set"},
+              "propertyName": {"type": "string", "description": "Filter metadata to a specific property"}
+            },
+            "required": []
+          },
+          "mock_response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><edmx:Edmx Version=\"1.0\" xmlns:edmx=\"http://schemas.microsoft.com/ado/2007/06/edmx\"><edmx:DataServices><Schema Namespace=\"API_PURCHASECONTRACT_PROCESS_SRV\"><EntityType Name=\"A_PurchaseContract\"><Key><PropertyRef Name=\"PurchaseContract\"/></Key><Property Name=\"PurchaseContract\" Type=\"Edm.String\"/><Property Name=\"Supplier\" Type=\"Edm.String\"/><Property Name=\"ValidityStartDate\" Type=\"Edm.DateTime\"/><Property Name=\"ValidityEndDate\" Type=\"Edm.DateTime\"/><Property Name=\"ContractNetPriceAmount\" Type=\"Edm.Decimal\"/><Property Name=\"DocumentCurrency\" Type=\"Edm.String\"/></EntityType></Schema></edmx:DataServices></edmx:Edmx>"
+        },
+        "batch_for_api_purchasecontract_process_srv": {
+          "description": "Execute batch OData requests against the purchase contract service.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "requests": {"type": "array", "description": "Array of batch requests"}
+            },
+            "required": []
+          },
+          "mock_response": {"responses": []}
+        },
+        "list_a_purchasecontract_for_api_purchasecontract_process_srv": {
+          "description": "Retrieve a list of purchasing contracts from S/4HANA. Supports OData query options for filtering, sorting, and pagination.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter expression (e.g. Supplier eq 'VENDOR-001' and ValidityEndDate ge datetime'2026-01-01T00:00:00')"},
+              "select": {"type": "string", "description": "Comma-separated list of fields to return"},
+              "orderby": {"type": "string", "description": "Sort field and direction"},
+              "top": {"type": "string", "description": "Maximum number of records to return (max 100)"},
+              "skip": {"type": "string", "description": "Number of records to skip for pagination"},
+              "expand": {"type": "string", "description": "Related entities to expand"},
+              "inlinecount": {"type": "string", "description": "Include total count in response"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "PurchaseContract": "4600000001",
+                "PurchaseContractType": "MK",
+                "Supplier": "VENDOR-1001",
+                "PurchasingOrganization": "1000",
+                "PurchasingGroup": "001",
+                "ValidityStartDate": "/Date(1704067200000)/",
+                "ValidityEndDate": "/Date(1767225600000)/",
+                "DocumentCurrency": "EUR",
+                "PurchaseContractTargetAmount": "500000.00",
+                "PurchasingProcessingStatus": "Active",
+                "PurchasingDocumentName": "Industrial Bolts M8 Framework Contract"
+              },
+              {
+                "PurchaseContract": "4600000002",
+                "PurchaseContractType": "MK",
+                "Supplier": "VENDOR-1002",
+                "PurchasingOrganization": "1000",
+                "PurchasingGroup": "001",
+                "ValidityStartDate": "/Date(1704067200000)/",
+                "ValidityEndDate": "/Date(1767225600000)/",
+                "DocumentCurrency": "EUR",
+                "PurchaseContractTargetAmount": "300000.00",
+                "PurchasingProcessingStatus": "Active",
+                "PurchasingDocumentName": "Fasteners and Hardware Supply Agreement"
+              }
+            ]
+          }
+        },
+        "get_a_purchasecontract_for_api_purchasecontract_process_srv": {
+          "description": "Retrieve a single purchasing contract by its key from S/4HANA.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "purchasecontract": {"type": "string", "description": "Purchase contract number"},
+              "select": {"type": "string", "description": "Comma-separated list of fields to return"},
+              "expand": {"type": "string", "description": "Related entities to expand"}
+            },
+            "required": ["purchasecontract"]
+          },
+          "mock_response": {
+            "PurchaseContract": "4600000001",
+            "PurchaseContractType": "MK",
+            "Supplier": "VENDOR-1001",
+            "PurchasingOrganization": "1000",
+            "PurchasingGroup": "001",
+            "ValidityStartDate": "/Date(1704067200000)/",
+            "ValidityEndDate": "/Date(1767225600000)/",
+            "DocumentCurrency": "EUR",
+            "PurchaseContractTargetAmount": "500000.00",
+            "PurchasingProcessingStatus": "Active",
+            "PurchasingDocumentName": "Industrial Bolts M8 Framework Contract"
+          }
+        },
+        "count_a_purchasecontract_for_api_purchasecontract_process_srv": {
+          "description": "Count the number of purchasing contracts matching filter criteria.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter expression"}
+            },
+            "required": []
+          },
+          "mock_response": 2
+        },
+        "list_a_purchasecontractitem_for_api_purchasecontract_process_srv": {
+          "description": "Retrieve a list of purchasing contract items from S/4HANA.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter expression"},
+              "select": {"type": "string", "description": "Fields to return"},
+              "orderby": {"type": "string", "description": "Sort order"},
+              "top": {"type": "string", "description": "Maximum records (max 100)"},
+              "skip": {"type": "string", "description": "Records to skip"},
+              "expand": {"type": "string", "description": "Related entities"},
+              "inlinecount": {"type": "string", "description": "Include count"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "PurchaseContract": "4600000001",
+                "PurchaseContractItem": "00010",
+                "Material": "MAT-M8-BOLT",
+                "PurchaseContractItemText": "Industrial Bolt M8 x 50mm DIN 933",
+                "MaterialGroup": "L001",
+                "TargetQuantity": "50000",
+                "OrderQuantityUnit": "EA",
+                "ContractNetPriceAmount": "0.45",
+                "DocumentCurrency": "EUR",
+                "Plant": "1000"
+              }
+            ]
+          }
+        },
+        "get_a_purchasecontractitem_for_api_purchasecontract_process_srv": {
+          "description": "Retrieve a single purchasing contract item by its key.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "purchasecontract": {"type": "string", "description": "Purchase contract number"},
+              "purchasecontractitem": {"type": "string", "description": "Purchase contract item number"},
+              "select": {"type": "string", "description": "Fields to return"},
+              "expand": {"type": "string", "description": "Related entities"}
+            },
+            "required": ["purchasecontract", "purchasecontractitem"]
+          },
+          "mock_response": {
+            "PurchaseContract": "4600000001",
+            "PurchaseContractItem": "00010",
+            "Material": "MAT-M8-BOLT",
+            "PurchaseContractItemText": "Industrial Bolt M8 x 50mm DIN 933",
+            "MaterialGroup": "L001",
+            "TargetQuantity": "50000",
+            "OrderQuantityUnit": "EA",
+            "ContractNetPriceAmount": "0.45",
+            "DocumentCurrency": "EUR",
+            "Plant": "1000"
+          }
+        },
+        "count_a_purchasecontractitem": {
+          "description": "Count the number of purchasing contract items matching filter criteria.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter expression"}
+            },
+            "required": []
+          },
+          "mock_response": 1
+        }
+      }
+    },
+    "s4-purchase-requisition": {
+      "mcp_server_name": "sap.mcp/sap_self",
+      "description": "MCP server for SAP S/4HANA Purchase Requisition create and read operations",
+      "tools": {
+        "get_metadata_sap_self": {
+          "description": "Get metadata of the Purchase Requisition OData service.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "entitySetName": {"type": "string", "description": "Filter to specific entity set"},
+              "propertyName": {"type": "string", "description": "Filter to specific property"}
+            },
+            "required": []
+          },
+          "mock_response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><edmx:Edmx Version=\"1.0\"><edmx:DataServices><Schema Namespace=\"CE_PURCHASEREQUISITION_0001\"><EntityType Name=\"PurchaseReqn\"><Key><PropertyRef Name=\"PurchaseRequisition\"/></Key><Property Name=\"PurchaseRequisition\" Type=\"Edm.String\"/><Property Name=\"PurchaseRequisitionType\" Type=\"Edm.String\"/><Property Name=\"SourceOfSupply\" Type=\"Edm.String\"/></EntityType></Schema></edmx:DataServices></edmx:Edmx>"
+        },
+        "batch_for_sap_self": {
+          "description": "Execute batch OData requests against the purchase requisition service.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "requests": {"type": "array", "description": "Array of batch requests"}
+            },
+            "required": []
+          },
+          "mock_response": {"responses": []}
+        },
+        "list_purchasereqn_for_sap_self": {
+          "description": "Retrieve a list of purchase requisitions from S/4HANA.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter expression"},
+              "select": {"type": "string", "description": "Fields to return"},
+              "orderby": {"type": "string", "description": "Sort order"},
+              "top": {"type": "string", "description": "Maximum records (max 100)"},
+              "skip": {"type": "string", "description": "Records to skip"},
+              "expand": {"type": "string", "description": "Related entities"},
+              "inlinecount": {"type": "string", "description": "Include count"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "PurchaseRequisition": "0010000001",
+                "PurchaseRequisitionType": "NB",
+                "SourceOfSupply": "4600000001",
+                "CreationDate": "/Date(1748649600000)/",
+                "PurReqnReleaseStatus": "Released",
+                "Plant": "1000"
+              }
+            ]
+          }
+        },
+        "create_purchasereqn_for_sap_self": {
+          "description": "Create a new purchase requisition in S/4HANA referencing a purchasing contract.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "purchaserequisitiontype": {"type": "string", "description": "Requisition type (e.g. NB for standard)"},
+              "purchasingorganization": {"type": "string", "description": "Purchasing organisation"},
+              "purchasinggroup": {"type": "string", "description": "Purchasing group"},
+              "plant": {"type": "string", "description": "Plant"},
+              "to_purchaserequisitionitem": {"type": "object", "description": "Requisition item details"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "PurchaseRequisition": "0010000042",
+            "PurchaseRequisitionType": "NB",
+            "CreationDate": "/Date(1748649600000)/",
+            "PurReqnReleaseStatus": "In Release",
+            "Plant": "1000"
+          }
+        },
+        "get_purchasereqn_for_sap_self": {
+          "description": "Retrieve a single purchase requisition by its key.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "purchaserequisition": {"type": "string", "description": "Purchase requisition number"},
+              "select": {"type": "string", "description": "Fields to return"},
+              "expand": {"type": "string", "description": "Related entities"}
+            },
+            "required": ["purchaserequisition"]
+          },
+          "mock_response": {
+            "PurchaseRequisition": "0010000042",
+            "PurchaseRequisitionType": "NB",
+            "CreationDate": "/Date(1748649600000)/",
+            "PurReqnReleaseStatus": "In Release",
+            "Plant": "1000"
+          }
+        },
+        "count_purchasereqn_for_sap_self": {
+          "description": "Count purchase requisitions matching filter criteria.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter expression"}
+            },
+            "required": []
+          },
+          "mock_response": 1
+        },
+        "list_purchasereqnitem_for_sap_self": {
+          "description": "Retrieve a list of purchase requisition items.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter expression"},
+              "select": {"type": "string", "description": "Fields to return"},
+              "top": {"type": "string", "description": "Maximum records"},
+              "skip": {"type": "string", "description": "Records to skip"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "PurchaseRequisition": "0010000042",
+                "PurchaseRequisitionItem": "00010",
+                "PurchaseRequisitionType": "NB",
+                "Material": "MAT-M8-BOLT",
+                "ShortText": "Industrial Bolt M8 x 50mm DIN 933",
+                "RequestedQuantity": "50",
+                "BaseUnit": "EA",
+                "PurchasingContractAccount": "4600000001",
+                "Plant": "1000",
+                "DeliveryDate": "/Date(1751241600000)/"
+              }
+            ]
+          }
+        },
+        "create_purchasereqnitem_for_sap_self": {
+          "description": "Create a new purchase requisition item.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "purchaserequisition": {"type": "string", "description": "Purchase requisition number"},
+              "purchaserequisitionitem": {"type": "string", "description": "Item number"},
+              "shorttext": {"type": "string", "description": "Short description of the material"},
+              "requestedquantity": {"type": "string", "description": "Requested quantity"},
+              "baseunit": {"type": "string", "description": "Unit of measure"},
+              "purchasingcontractaccount": {"type": "string", "description": "Reference to purchasing contract"},
+              "plant": {"type": "string", "description": "Plant"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "PurchaseRequisition": "0010000042",
+            "PurchaseRequisitionItem": "00010",
+            "Material": "MAT-M8-BOLT",
+            "ShortText": "Industrial Bolt M8 x 50mm DIN 933",
+            "RequestedQuantity": "50",
+            "BaseUnit": "EA",
+            "PurchasingContractAccount": "4600000001",
+            "Plant": "1000"
+          }
+        },
+        "get_purchasereqnitem_for_sap_self": {
+          "description": "Retrieve a single purchase requisition item by its key.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "purchaserequisition": {"type": "string", "description": "Purchase requisition number"},
+              "purchaserequisitionitem": {"type": "string", "description": "Item number"},
+              "select": {"type": "string", "description": "Fields to return"}
+            },
+            "required": ["purchaserequisition", "purchaserequisitionitem"]
+          },
+          "mock_response": {
+            "PurchaseRequisition": "0010000042",
+            "PurchaseRequisitionItem": "00010",
+            "ShortText": "Industrial Bolt M8 x 50mm DIN 933",
+            "RequestedQuantity": "50",
+            "BaseUnit": "EA",
+            "PurchasingContractAccount": "4600000001"
+          }
+        },
+        "count_purchasereqnitem_for_sap_self": {
+          "description": "Count purchase requisition items matching filter criteria.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter expression"}
+            },
+            "required": []
+          },
+          "mock_response": 1
+        }
+      }
+    },
+    "s4-info-record": {
+      "mcp_server_name": "sap.mcp/api_inforecord_process_srv",
+      "description": "MCP server for SAP S/4HANA Purchasing Info Record read operations",
+      "tools": {
+        "get_metadata_api_inforecord_process_srv": {
+          "description": "Get metadata of the Purchasing Info Record OData service.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "entitySetName": {"type": "string", "description": "Filter to specific entity set"},
+              "propertyName": {"type": "string", "description": "Filter to specific property"}
+            },
+            "required": []
+          },
+          "mock_response": "<?xml version=\"1.0\" encoding=\"utf-8\"?><edmx:Edmx Version=\"1.0\"><edmx:DataServices><Schema Namespace=\"API_INFORECORD_PROCESS_SRV\"><EntityType Name=\"A_PurchasingInfoRecord\"><Key><PropertyRef Name=\"PurchasingInfoRecord\"/></Key><Property Name=\"PurchasingInfoRecord\" Type=\"Edm.String\"/><Property Name=\"Supplier\" Type=\"Edm.String\"/><Property Name=\"Material\" Type=\"Edm.String\"/><Property Name=\"PurchasingInfoRecordCategory\" Type=\"Edm.String\"/></EntityType></Schema></edmx:DataServices></edmx:Edmx>"
+        },
+        "list_a_purchasinginforecord_for_api_inforecord_process_srv": {
+          "description": "Retrieve a list of purchasing info records with current pricing and supplier conditions.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter expression (e.g. Supplier eq 'VENDOR-1001')"},
+              "select": {"type": "string", "description": "Fields to return"},
+              "orderby": {"type": "string", "description": "Sort order"},
+              "top": {"type": "string", "description": "Maximum records (max 100)"},
+              "skip": {"type": "string", "description": "Records to skip"},
+              "expand": {"type": "string", "description": "Related entities"},
+              "inlinecount": {"type": "string", "description": "Include count"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "PurchasingInfoRecord": "5300000001",
+                "Supplier": "VENDOR-1001",
+                "Material": "MAT-M8-BOLT",
+                "PurchasingInfoRecordCategory": "0",
+                "PurchasingOrganization": "1000",
+                "Plant": "1000",
+                "IsPreferredSupplier": true,
+                "LastChangeDate": "/Date(1748044800000)/"
+              },
+              {
+                "PurchasingInfoRecord": "5300000002",
+                "Supplier": "VENDOR-1002",
+                "Material": "MAT-M8-BOLT",
+                "PurchasingInfoRecordCategory": "0",
+                "PurchasingOrganization": "1000",
+                "Plant": "1000",
+                "IsPreferredSupplier": false,
+                "LastChangeDate": "/Date(1748044800000)/"
+              }
+            ]
+          }
+        },
+        "get_a_purchasinginforecord_for_api_inforecord_process_srv": {
+          "description": "Retrieve a single purchasing info record by its key.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "purchasinginforecord": {"type": "string", "description": "Purchasing info record number"},
+              "select": {"type": "string", "description": "Fields to return"},
+              "expand": {"type": "string", "description": "Related entities"}
+            },
+            "required": ["purchasinginforecord"]
+          },
+          "mock_response": {
+            "PurchasingInfoRecord": "5300000001",
+            "Supplier": "VENDOR-1001",
+            "Material": "MAT-M8-BOLT",
+            "PurchasingInfoRecordCategory": "0",
+            "PurchasingOrganization": "1000",
+            "IsPreferredSupplier": true
+          }
+        },
+        "count_a_purchasinginforecord_for_api_inforecord_process_srv": {
+          "description": "Count purchasing info records matching filter criteria.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter expression"}
+            },
+            "required": []
+          },
+          "mock_response": 2
+        },
+        "list_a_purginforecdorgplantdata_for_api_inforecord_process_srv": {
+          "description": "Retrieve purchasing info record organisation and plant data.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter expression"},
+              "select": {"type": "string", "description": "Fields to return"},
+              "top": {"type": "string", "description": "Maximum records"},
+              "skip": {"type": "string", "description": "Records to skip"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "PurchasingInfoRecord": "5300000001",
+                "PurchasingOrganization": "1000",
+                "Plant": "1000",
+                "NetPriceAmount": "0.42",
+                "PriceUnit": "1",
+                "OrderPriceUnit": "EA",
+                "DocumentCurrency": "EUR",
+                "MinimumOrderQuantity": "100",
+                "PurchasingInfoRecdDelivTime": "5"
+              }
+            ]
+          }
+        },
+        "get_a_purginforecdorgplantdata_for_api_inforecord_process_srv": {
+          "description": "Retrieve a single purchasing info record organisation/plant data entry.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "purchasinginforecord": {"type": "string", "description": "Purchasing info record number"},
+              "purchasingorganization": {"type": "string", "description": "Purchasing organisation"},
+              "plant": {"type": "string", "description": "Plant"},
+              "select": {"type": "string", "description": "Fields to return"}
+            },
+            "required": ["purchasinginforecord"]
+          },
+          "mock_response": {
+            "PurchasingInfoRecord": "5300000001",
+            "PurchasingOrganization": "1000",
+            "Plant": "1000",
+            "NetPriceAmount": "0.42",
+            "PriceUnit": "1",
+            "OrderPriceUnit": "EA",
+            "DocumentCurrency": "EUR"
+          }
+        },
+        "count_a_purginforecdorgplantdata_for_api_inforecord_process_srv": {
+          "description": "Count purchasing info record organisation/plant entries.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter expression"}
+            },
+            "required": []
+          },
+          "mock_response": 1
+        },
+        "list_a_purinforecdprcgcndn_for_api_inforecord_process_srv": {
+          "description": "Retrieve purchasing info record pricing conditions.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter expression"},
+              "select": {"type": "string", "description": "Fields to return"},
+              "top": {"type": "string", "description": "Maximum records"},
+              "skip": {"type": "string", "description": "Records to skip"}
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "PurchasingInfoRecord": "5300000001",
+                "ConditionType": "PB00",
+                "ConditionRateAmount": "0.42",
+                "ConditionCurrency": "EUR",
+                "ConditionQuantity": "1",
+                "ConditionQuantityUnit": "EA",
+                "ConditionValidityStartDate": "/Date(1704067200000)/",
+                "ConditionValidityEndDate": "/Date(1767225600000)/"
+              }
+            ]
+          }
+        },
+        "get_a_purinforecdprcgcndn_for_api_inforecord_process_srv": {
+          "description": "Retrieve a single purchasing info record pricing condition.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "purchasinginforecord": {"type": "string", "description": "Purchasing info record number"},
+              "conditiontype": {"type": "string", "description": "Condition type"},
+              "select": {"type": "string", "description": "Fields to return"}
+            },
+            "required": ["purchasinginforecord"]
+          },
+          "mock_response": {
+            "PurchasingInfoRecord": "5300000001",
+            "ConditionType": "PB00",
+            "ConditionRateAmount": "0.42",
+            "ConditionCurrency": "EUR",
+            "ConditionQuantityUnit": "EA"
+          }
+        },
+        "count_a_purinforecdprcgcndn_for_api_inforecord_process_srv": {
+          "description": "Count purchasing info record pricing conditions.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter": {"type": "string", "description": "OData filter expression"}
+            },
+            "required": []
+          },
+          "mock_response": 1
+        }
+      }
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "created_for_agent": "procurement-agent",
+    "mock_mode": true,
+    "deterministic": true,
+    "total_servers": 3,
+    "total_tools": 28,
+    "generated_from": [
+      "assets/sap-s4-purchasecontract-process-srv-0002-mcp-server/mcp-translation/translation.json",
+      "assets/sap-s4-purchaserequisition-0001-mcp-server/mcp-translation/translation.json",
+      "assets/sap-s4-inforecord-process-srv-mcp-server/mcp-translation/translation.json"
+    ],
+    "generation_date": "2026-12-30"
+  }
+}
